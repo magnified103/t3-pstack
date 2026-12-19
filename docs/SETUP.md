@@ -95,7 +95,9 @@ For example, choosing two reviewers from the three-entry default panel looks lik
 interrogate reviewers: claudeAgent/claude-opus-5-5 effort=high, antigravity/gemini-4-neon thought_level=xhigh
 ```
 
-`interrogate` calls `delegate_task` once per reviewer with `role: "review"` and that entry's `providerInstanceId`, `model`, and `options` in `target` (omitting `target` for `inherit-parent` or `auto`). It copies uncommitted changes into each reviewer's worktree, reruns reported commands, merges duplicates, and prints a dispatch ledger.
+`interrogate` calls `delegate_task` once per reviewer with `role: "review"` and that entry's `providerInstanceId`, `model`, and `options` in `target` (omitting `target` for `inherit-parent` or `auto`). Each reviewer gets a T3 worktree. In a workspace with several repositories, name each repository relative to the workspace and give its expected commit. Check the physical path before writing because some folders can link back to the parent. For uncommitted changes, give each reviewer the same scoped diff and any authorized untracked files. Reviewers confirm the base and inputs. The parent reruns reported commands, merges duplicates and prints a dispatch ledger.
+
+A rejected target leaves the assignment pending. Report it and get approval before switching models. A missing required reviewer leaves the review incomplete.
 
 The session-start hook reads the sheet when a thread starts, and after compaction on Claude Code and Kiro, so open a fresh thread after editing it. `doctor` checks syntax; pass `--catalog <file>` or run `t3-sheet.mjs <sheet.md> <catalog.json>` to verify targets against your T3 catalog.
 

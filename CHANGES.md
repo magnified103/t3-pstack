@@ -1,5 +1,10 @@
 # CHANGES
 
+## Unreleased
+
+- Use T3-managed worktrees for parallel reviews and verify each repository in multi-folder workspaces. Pass uncommitted review inputs explicitly.
+- Keep configured model choices when dispatch fails and report missing required reviewers. Follow T3 completion and cancellation events without polling.
+
 ## 3.0.0 - Load pstack only on T3 launches
 
 **Upgrading from 2.11.1 to 3.0.0 requires one-time T3 setup on each machine.** Run `npx -y github:chhoumann/t3-pstack update`. The installer immediately retires verified global loaders and disables Codex’s plugin by default. A missing launch setting for an enabled instance with an available CLI produces `setup needed` and exit status 1. Disabled instances and missing CLIs get warnings with the lines to add before using them. New T3 chats will lack pstack wherever setup is incomplete. The installer never edits your T3 settings.

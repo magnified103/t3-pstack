@@ -154,7 +154,7 @@ describe("applySubstitutions", () => {
     [
       "skills/poteto-mode/SKILL.md",
       "If the Task tool rejects a slug, never pass it again. Fall back to the role's line or default, then the calling skill's fallback, then the closest valid slug of the same family, then omit `model`. Say so.",
-      "If `delegate_task` rejects an entry, never pass it again. Fall back to the role's line or default, then the calling skill's fallback, then another target of the same family from `orchestrator_capabilities`, then omit `target`. Say so.",
+      "If `delegate_task` rejects an entry, leave that assignment pending until the requested target is available or the user approves a replacement. Say so.",
     ],
     [
       "skills/poteto-mode/SKILL.md",
@@ -204,10 +204,37 @@ describe("applySubstitutions", () => {
     ["skills/poteto-mode/playbooks/shipping.md", "On GitHub, watch the run with `scripts/watch-pr/watch-pr --queued-stack` under `/loop` until it reports `COMPLETE` at the ceiling. Pass the run's PR numbers, bottom-to-top, in `--stack-prs`, and pass the same list each time you restart the watcher.", ["when a merge queue or auto-merge lands the run, or the session cannot call `watch_pull_request`", "as a loop inside the turn", "does not wake on a merge"]],
     ["skills/poteto-mode/playbooks/autopilot-full.md", "Each owner is a Cursor cloud agent that builds, opens its PR", ["`delegate_task` child", "`isolation: \"worktree\"`", "t3_thread_send"]],
     ["skills/no-comments/SKILL.md", '1. Spawn `Task` with `subagent_type: "comment-sicko"`. Pass the scope.', ["<plugin root>/agents/comment-sicko.md", "no worktree"]],
+    ["skills/arena/SKILL.md", "If a candidate produces no output, proceed with N-1 and note the dropout.", ["every required seat"]],
+    ["skills/interrogate/SKILL.md", "Copy the scope's uncommitted changes into each worktree.", ["scoped binary diff", "authorized untracked inputs", "verified child checkout", "incomplete review"]],
+    ["skills/ketchup/SKILL.md", "Check the current state of each PR, CI run, or agent this chat touched.", ["latest delivered result", "pending"]],
   ])("%s keeps its T3 insert", (rel, upstream, needles) => {
     const { text } = applySubstitutions(upstream, RULES.substitutions, rel);
     for (const needle of needles) expect(text).toContain(needle);
     expect(denylistHits(rel, text, RULES.denylist)).toEqual([]);
+  });
+});
+
+describe("T3 dispatch in the installed skills", () => {
+  const read = (path) => readFileSync(join(import.meta.dir, "../plugins/pstack/skills", path), "utf8");
+
+  test("a multi-repository workspace uses T3 isolation and verifies each checkout", () => {
+    const dispatch = read("poteto-mode/SKILL.md");
+    expect(dispatch).toContain("git -C <repo> rev-parse --show-toplevel HEAD");
+    expect(dispatch).toContain("links back to the parent as read-only");
+    expect(read("arena/SKILL.md")).toContain('isolation: "worktree"');
+    expect(dispatch + read("arena/SKILL.md")).not.toContain("git worktree add");
+  });
+
+  test("cancellation and progress reporting follow delivered results without polling", () => {
+    const dispatch = read("poteto-mode/SKILL.md");
+    expect(dispatch).toContain("Never poll delegates");
+    expect(dispatch + read("ketchup/SKILL.md") + read("poteto-mode/playbooks/opening-a-pr.md")).not.toContain("task_status");
+  });
+
+  test("a rejected target cannot silently change the model or drop a required seat", () => {
+    expect(read("poteto-mode/SKILL.md")).toContain("user approves a replacement");
+    expect(read("arena/SKILL.md")).toContain("all required seats");
+    expect(read("swarm/SKILL.md")).toContain("approval before switching models");
   });
 });
 
