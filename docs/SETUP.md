@@ -63,6 +63,8 @@ On every run, the installer checks default homes (`~/.claude`, `~/.codex`, `${XD
 
 `t3-pstack` reads one model sheet per machine at `~/.config/t3-pstack/models.md` (or `$XDG_CONFIG_HOME/t3-pstack/models.md`). Each line maps a role to a T3 provider instance, model, and reasoning options.
 
+For ordinary delegates, the listed effort is a starting level. With a `high` baseline and all four levels available, poteto-mode uses `xhigh` for especially hard work, `high` for ordinary work, `medium` for judgment and `low` for routine work. It keeps the provider and model, honors explicit effort requests and leaves panel levels and inherited targets unchanged. These adjustments apply to individual calls and leave the sheet intact.
+
 Releases before 2.0.0-rc.3 kept `t3-pstack-models.md` in `$CLAUDE_CONFIG_DIR` (`~/.claude`) or `$CODEX_HOME` (`~/.codex`). `install` and `update` move a consistent legacy sheet to the machine path and link each Claude Code and Codex home to it. Where symlinks are refused (like Windows without Developer Mode), the installer writes a copy and `doctor` warns that edits will not sync. Without a machine sheet, the hook and `setup-pstack` still fall back to that legacy file on Claude Code and Codex.
 
 Run setup in a T3 Code thread to read `orchestrator_capabilities` and write a validated sheet:

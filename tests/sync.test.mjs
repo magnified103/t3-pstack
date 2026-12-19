@@ -231,6 +231,18 @@ describe("T3 dispatch in the installed skills", () => {
     expect(dispatch + read("ketchup/SKILL.md") + read("poteto-mode/playbooks/opening-a-pr.md")).not.toContain("task_status");
   });
 
+  test("effort adapts to work while explicit choices and panels stay fixed", () => {
+    const dispatch = read("poteto-mode/SKILL.md");
+    expect(dispatch).toContain("Keep the provider and model fixed");
+    expect(dispatch).toContain("Honor any effort the user explicitly requests");
+    expect(dispatch).toContain("arena runners, cross-judges and interrogate reviewers) keep their listed levels");
+    expect(dispatch).toContain("Raise it one step for the hardest or subtlest work");
+    expect(dispatch).toContain("lower it one step for judgment");
+    expect(dispatch).toContain("lower it two or more steps for routine work");
+    expect(dispatch).toContain("Keep the starting level for ordinary work");
+    expect(dispatch).toContain("Apply the adjustment to this dispatch only");
+  });
+
   test("a rejected target cannot silently change the model or drop a required seat", () => {
     expect(read("poteto-mode/SKILL.md")).toContain("user approves a replacement");
     expect(read("arena/SKILL.md")).toContain("all required seats");

@@ -2,7 +2,7 @@
   "pstack": {
     "plugins/pstack/skills/poteto-mode/SKILL.md": {
       "kind": "policy",
-      "why": "Preserves configured model options, requires a fresh task for each review, and waits for cancellation confirmation before reassigning work. Also carries the managed deployment, independent review and file-backed todolist rules from Michael Denyer's pstack-claude.",
+      "why": "Keeps the configured provider and model while adjusting effort for non-panel delegates, requires a fresh task for each review, and waits for cancellation confirmation before reassigning work. Also carries the managed deployment, independent review and file-backed todolist rules from Michael Denyer's pstack-claude.",
       "since": "2.0.0-rc.2",
       "upstream": "not-proposed"
     },
