@@ -63,6 +63,7 @@ describe("shared Agent Skills tree", () => {
     const routing = readFileSync(join(repoRoot, "plugins/pstack/hooks/session-start-context.md"), "utf8");
     const named = [...routing.matchAll(/`t3-pstack:([a-z0-9-]+)`/g)].map((m) => m[1]);
     expect(named).toContain("poteto-mode");
+    expect(named).toContain("research-mode");
     for (const name of named) {
       const { data } = parseFrontmatter(readFileSync(join(skillsDir, name, "SKILL.md"), "utf8"));
       expect(data["disable-model-invocation"], `${name} is invoked by the routing text`).not.toBe(true);

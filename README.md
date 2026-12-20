@@ -12,6 +12,17 @@ With the setup below, `t3-pstack` loads only inside T3 Code. Plain terminal sess
 
 [Install](#install-update-and-check) · [Choose models](#choose-models) · [Orca](https://github.com/chhoumann/orca-pstack)
 
+## Choose a mode
+
+Use `research-mode` to decide what you need, evaluate evidence, or critique a proposal. Use `poteto-mode` to design an implementation, debug, or review code. With the session hook on, the chat chooses one mode from the requested outcome. Naming a mode takes precedence. For example, start a fresh T3 thread with this prompt.
+
+```text
+Use research-mode. Our first study needs an opening price.
+Should every study have to provide one? What evidence would change the answer?
+```
+
+You can also invoke `$t3-pstack:research-mode` in Codex or `/t3-pstack:research-mode` in Claude Code. Research runs independently of poteto-mode. It stays focused on the decision through follow-ups and inspects code only when it matters to the answer. Ask for implementation when you're ready to switch.
+
 ## Try a review
 
 After setup, open a branch with changes and paste this into a new T3 Code thread:
@@ -152,7 +163,7 @@ Release notes live in [CHANGES.md](CHANGES.md). For custom paths and forks, see 
 
 Bug reports, doc fixes, and T3 improvements are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-The plugin carries 68 skill directories, 24 of them `principle-*` leaves (short engineering rules skills cite), and 4 agents (bundled personas, separate from your T3 CLIs and models). This port is synced against upstream `aa9d1df`.
+The plugin carries 69 skill directories, 24 of them `principle-*` leaves (short engineering rules skills cite), and 4 agents (bundled personas, separate from your T3 CLIs and models). This port is synced against upstream `aa9d1df`.
 
 `t3-pstack` is [MIT-licensed](LICENSE), with T3 additions © 2026 Christian Bager Bach Houmann. It builds on:
 

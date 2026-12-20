@@ -77,13 +77,21 @@ describe.skipIf(process.env.T3_PSTACK_E2E !== "1").each(agents.filter(resolveCli
     const request = requests.find((r) => r.tools?.length);
     expect(request).toBeDefined();
     const text = JSON.stringify(request);
-    const listed = text.includes("poteto-mode");
-    const routed = text.includes("You have t3-pstack");
-    requests.length = 0;
-    await run([agent, ...flags, ...args, (agent === "codex" ? "$" : "/") + "t3-pstack:poteto-mode"], extra);
-    expect(requests.length).toBeGreaterThan(0);
-    const callable = JSON.stringify(requests).includes("Bundled skills live");
-    expect({ listed, routed, callable }).toEqual({ listed: expected, routed: expected, callable: expected });
+    expect(text.includes("You have t3-pstack")).toBe(expected);
+    const modes = {
+      "poteto-mode": "Bundled skills live",
+      "research-mode": "Work toward the decision the user needs to make",
+    };
+    for (const mode of Object.keys(modes)) {
+      expect(text.includes(mode)).toBe(expected);
+      requests.length = 0;
+      await run([agent, ...flags, ...args, (agent === "codex" ? "$" : "/") + "t3-pstack:" + mode], extra);
+      expect(requests.length).toBeGreaterThan(0);
+      const payload = JSON.stringify(requests);
+      for (const [name, marker] of Object.entries(modes)) {
+        expect(payload.includes(marker), `${mode} invocation loads ${name}`).toBe(expected && name === mode);
+      }
+    }
     expect(text).not.toContain("orca-pstack:");
     if (agent === "claude") {
       const events = output.trim().split("\n").map((line) => JSON.parse(line));
@@ -91,7 +99,7 @@ describe.skipIf(process.env.T3_PSTACK_E2E !== "1").each(agents.filter(resolveCli
       expect(events.filter((e) => e.subtype === "hook_response")).toHaveLength(Number(expected));
       expect(init.plugins.filter((p) => p.name.includes("pstack"))).toHaveLength(Number(expected));
       expect(init.agents.some((a) => a.includes("poteto-agent"))).toBe(expected);
-      expect(init.slash_commands.includes("t3-pstack:poteto-mode")).toBe(expected);
+      for (const mode of Object.keys(modes)) expect(init.slash_commands.includes("t3-pstack:" + mode)).toBe(expected);
     } else if (agent === "agy") {
       expect((await run(["agy", "plugin", "list", "--json"], extra)).includes("t3-pstack")).toBe(expected);
       expect((await run(["agy", "agent"], extra)).includes("poteto-agent")).toBe(expected);

@@ -167,6 +167,7 @@ describe("SessionStart hook", () => {
   test("names each skill on OpenCode without the t3-pstack: namespace OpenCode refuses", () => {
     const { out } = runHook("opencode", null);
     expect(out).not.toContain("t3-pstack:");
+    expect(out).toContain("Invoke the `research-mode` skill");
     expect(out).toContain("Invoke the `poteto-mode` skill");
     expect(out).toContain("still enter through `poteto-mode`");
   });

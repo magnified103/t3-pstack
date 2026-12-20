@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add a standalone `research-mode` for research and high-level decisions. The session hook selects one mode at a time and keeps engineering work in `poteto-mode`.
 - Restore task-based reasoning effort for ordinary delegates. Keep the chosen provider, model, panel levels and explicit user requests fixed.
 - Use T3-managed worktrees for parallel reviews and verify each repository in multi-folder workspaces. Pass uncommitted review inputs explicitly.
 - Keep configured model choices when dispatch fails and report missing required reviewers. Follow T3 completion and cancellation events without polling.
