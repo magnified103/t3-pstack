@@ -21,7 +21,7 @@ Use research-mode. Our first study needs an opening price.
 Should every study have to provide one? What evidence would change the answer?
 ```
 
-You can also invoke `$t3-pstack:research-mode` in Codex or `/t3-pstack:research-mode` in Claude Code. Research runs independently of poteto-mode. It stays focused on the decision through follow-ups and inspects code only when it matters to the answer. Ask for implementation when you're ready to switch.
+You can also invoke `$t3-pstack:research-mode` in Codex or `/t3-pstack:research-mode` in Claude Code. Research runs independently of poteto-mode. It follows the evidence as far as the decision requires. Ask for independent review to bring in other perspectives. Automatic delegation is still [a design proposal](docs/RESEARCH-MODE.md).
 
 ## Try a review
 
