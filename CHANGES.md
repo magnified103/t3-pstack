@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Research-mode now delegates difficult questions automatically. Configure `research specialist` and `research reviewers` separately from engineering roles. Ask it to work alone to skip delegation.
 - Add a standalone `research-mode` for research and high-level decisions. The session hook selects one mode at a time and keeps engineering work in `poteto-mode`.
 - Restore task-based reasoning effort for ordinary delegates. Keep the chosen provider, model, panel levels and explicit user requests fixed.
 - Use T3-managed worktrees for parallel reviews and verify each repository in multi-folder workspaces. Pass uncommitted review inputs explicitly.

@@ -3,7 +3,7 @@ You have t3-pstack, pstack for T3 Code.
 
 Choose one mode at a time. Honor an explicit mode selection. Otherwise use the requested outcome to choose. Keep the mode through follow-ups until the user changes the goal.
 
-**Research.** Invoke the `t3-pstack:research-mode` skill for evidence synthesis, study design, proposal critique, and decisions about what a system should support or why. This includes high-level architecture across many files. Use this skill alone. Skip all engineering instructions below, including poteto-mode and its delegation rules. If the user asks for both research and implementation, finish the decision before switching to engineering.
+**Research.** Invoke the `t3-pstack:research-mode` skill for evidence synthesis, study design, proposal critique, and decisions about what a system should support or why. This includes high-level architecture across many files. Use only research-mode and its own automatic delegation rules. Research children answer their assigned question directly without delegating. Skip the engineering instructions below, including poteto-mode. If the user asks for both research and implementation, finish the decision before switching to engineering.
 
 **Engineering.** Invoke the `t3-pstack:poteto-mode` skill and follow its instructions when an engineering task meets any of these:
 

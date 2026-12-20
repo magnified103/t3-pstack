@@ -92,6 +92,15 @@ describe("checkSheet against a catalog", () => {
     expect(check(sheet)).toEqual([]);
   });
 
+  test("research accepts a single specialist and a separate multi-family reviewer pool", () => {
+    const pair = "codex/gpt-6.1-sol reasoningEffort=medium, claudeAgent/claude-opus-5-5 effort=high";
+    expect(check(`research specialist: auto\nresearch reviewers: ${pair}`)).toEqual([]);
+    expect(check(`research specialist: ${pair}`)).toEqual(["research specialist: takes one entry, not a list"]);
+    expect(check("research reviewers: codex/gpt-6.1-sol, inherit-parent")).toEqual([
+      "research reviewers: a panel needs at least two model families among its targets (inherit-parent does not count), got gpt",
+    ]);
+  });
+
   test("names each entry that cannot dispatch here", () => {
     expect(
       check(

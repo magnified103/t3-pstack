@@ -1,6 +1,6 @@
 # Research-mode orchestration
 
-This proposal covers automatic delegation. The [current skill](../plugins/pstack/skills/research-mode/SKILL.md) currently works alone unless the user asks for independent review.
+The [research-mode skill](../plugins/pstack/skills/research-mode/SKILL.md) tells the lead when to delegate in T3. The lead assesses each request. Opening the skill alone starts no agents. Say “work alone” to disable delegation for a question, or name reviewers to request a specific review.
 
 ## What earns another agent?
 
@@ -53,12 +53,12 @@ Report the recommendation, decisive reason, strongest surviving objection and wh
 
 Reuse T3's [model configuration](SETUP.md) and dispatch mechanisms. Research-mode owns its brief and review rules. It never loads poteto-mode, its worker instructions, or its review playbooks.
 
-- Propose two independent settings, `research specialist` for one assignment and `research reviewers` for an ordered pool. A pool lists available candidates. It does not set a minimum number of agents. Select only the seats needed, favoring different model families for independent judgments.
+- Set `research specialist` for one assignment and `research reviewers` for an ordered pool. The pool must include at least two model families. When a line is absent, the corresponding default under Models in the skill applies. A pool lists available candidates. It does not set a minimum number of agents. Select only the seats needed, favoring different model families for independent judgments.
 - Keep the user's chosen providers, models and explicit effort settings. For a solo specialist, adjust reasoning effort by one supported step for routine extraction or unusually difficult inference. Preserve configured panel effort. Higher effort grants no broader evidence access.
 - Use the host's permitted delegation mechanism. Pass self-contained briefs to ordinary worker providers. Honor host restrictions on spawning, model selection, completion and cancellation. Disclose a missing reviewer. Never silently substitute a different provider or claim that the lead's own analysis was independent.
 - A direct request to implement the chosen approach ends the research phase. Only then apply the engineering route.
 
-## Trial cases before enabling automatic delegation
+## Examples
 
 1. “What do you mean by a valid open?” Answer directly. Use the context already available.
 2. “Should the opening-price rule apply to every study?” If a supplied continuous-market example settles the question, explain it and stop.

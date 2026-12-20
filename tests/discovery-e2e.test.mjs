@@ -88,6 +88,11 @@ describe.skipIf(process.env.T3_PSTACK_E2E !== "1").each(agents.filter(resolveCli
       await run([agent, ...flags, ...args, (agent === "codex" ? "$" : "/") + "t3-pstack:" + mode], extra);
       expect(requests.length).toBeGreaterThan(0);
       const payload = JSON.stringify(requests);
+      if (mode === "research-mode" && expected) {
+        expect(payload).toContain("delegate automatically");
+        expect(payload).toContain("research specialist:");
+        expect(payload).toContain("research reviewers:");
+      }
       for (const [name, marker] of Object.entries(modes)) {
         expect(payload.includes(marker), `${mode} invocation loads ${name}`).toBe(expected && name === mode);
       }

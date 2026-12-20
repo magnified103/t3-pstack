@@ -26,6 +26,8 @@ const SETUP_SHEET = `# pstack model configuration (T3). One line per role. Delet
 feature, refactoring: claudeAgent/claude-opus-5-5 effort=low
 swarm workers: claudeAgent/claude-opus-5-5 effort=low
 interrogate reviewers: claudeAgent/claude-fable-5-2 effort=high, codex/gpt-6.2-astra reasoningEffort=high
+research specialist: auto
+research reviewers: antigravity/gemini-4-neon thought_level=high, codex/gpt-6.2-astra reasoningEffort=medium
 
 session hook: on
 `;
@@ -43,6 +45,8 @@ export const sheetCases = [
       "feature, refactoring: claudeAgent/claude-opus-5-5 effort=low",
       "swarm workers: claudeAgent/claude-opus-5-5 effort=low",
       "interrogate reviewers: claudeAgent/claude-fable-5-2 effort=high, codex/gpt-6.2-astra reasoningEffort=high",
+      "research specialist: auto",
+      "research reviewers: antigravity/gemini-4-neon thought_level=high, codex/gpt-6.2-astra reasoningEffort=medium",
     ],
   },
   { name: "defaults and budget but no role line", sheet: "# defaults: 3\n# budget: small (low)\n\nsession hook: on\n", off: false, shown: [] },

@@ -22,14 +22,37 @@ Separate what the user decided, what sources establish, and what you infer or pr
 
 Match the depth of investigation to the question. Follow evidence wherever it is most useful, whether in papers, code, data, or experiments. Go as deep as needed to resolve material uncertainty or complete the requested study. Stop when more detail would leave both the answer and your confidence unchanged.
 
-## Independent critique
+## Decide who investigates
 
-Work directly by default. When independent review is requested and permitted, give each reviewer the original question, constraints, relevant evidence, and a clear assignment. Describe any proposal under review neutrally. Withhold your preferred answer and other reviewers' verdicts on the first pass. Ask what would change the recommendation and why.
+If you are a delegated researcher, answer only your brief and never delegate further. As lead, respect solo requests, named reviewers, and host limits. Otherwise **delegate automatically** when independent work can materially change the answer. Do not wait for a request for review.
 
-Weigh the quality and independence of the evidence. Several reviewers relying on one source add no independent corroboration. Explain consequential disagreements and calibrate confidence to the evidence.
+Identify the open questions and what each answer would change. Drop questions you can settle directly from the supplied evidence. Combine overlapping questions. If a measurement is missing, seek the data.
+
+- **Solo.** Answer clarifications, routine synthesis and settled questions directly. On follow-ups, reuse earlier evidence and reassess only what changed.
+- **One.** For one difficult uncertainty or a consequential assumption worth challenging independently, dispatch a `research specialist`. Develop your own assessment while it works.
+- **Two or three.** For independent uncertainties, launch one of the `research reviewers` per question in parallel. Prioritize the two most consequential. Add a third only when its answer could independently change the recommendation. Cap automatic first passes at three. Honor an explicit review request even when you could answer alone.
+
+## Dispatch on T3
+
+Use the session's model sheet or read it as described in Models before the first dispatch. Use each role's default only if its line is absent. For a panel, select only as many entries as needed in sheet order, preferring distinct model families. Assign questions by need, such as checking primary evidence, testing a counterexample or comparing a simpler alternative. The pool size never triggers more work.
+
+Keep provider and model fixed. Honor explicit user requests for effort. Otherwise adjust only the specialist's configured effort by one supported step down for routine extraction or up for unusually hard inference, within low, medium, high, xhigh. Preserve ordinary effort, panel settings and inherited targets.
+
+Follow host rules for native agents and T3. Check `orchestrator_capabilities` before the first `delegate_task`. For cross-provider or custom settings, send a separate `delegate_task` with `role: "research"`, `mode: "async"` and the selected target for each assignment. Follow each returned `next` and completion event. Do not poll. Cancel superseded tasks with `task_cancel`. If a target cannot run, report the gap, never silently substitute, and continue independent work. Do not claim missing review.
+
+Give each child a self-contained, neutral brief. Start with “Research assignment. Work independently, read only, no further delegation or poteto-mode.” Include the original question, intended use, confirmed constraints, relevant sources, one assignment and the scope limits. Withhold your preferred conclusion and other verdicts on the first pass. For an explicit independent second opinion, send the same neutral question to separate models. Ask for the conclusion, supporting and contrary evidence, uncertainty and what would change the answer.
+
+## Synthesize
+
+Check decisive claims. Weigh evidence by quality and independence. Repeated use of one source adds no corroboration. Separate conflicting observations from differences in goals or definitions. Allow at most one targeted follow-up across the whole investigation when a specific observation could reverse the decision. Use a fresh brief for a recheck. Otherwise explain unresolved uncertainty and stop. When delegating, briefly identify who ran, what mattered and any missing review.
 
 ## Answer at the requested level
 
 Lead with the answer or the reason it remains uncertain. Explain the decisive evidence and tradeoff. For an unresolved choice, give the smallest useful next observation and how each result would affect the decision. Write or change artifacts only within the requested scope.
 
-For example, if a study excludes periods without quotes, ask whether every future study can discard them. A liquidity study might need to distinguish an empty market from a feed outage. Recommend preserving that distinction where observable and marking uncertainty otherwise. Leave the exclusion to the study and the storage design open.
+## Models
+
+Role defaults on T3, stamped from `plugins/pstack/models.json`. A role line in the model sheet overrides each one. The sheet is `~/.config/t3-pstack/models.md` (`$XDG_CONFIG_HOME/t3-pstack/models.md` when that is set), one per machine, and `/setup-pstack` writes it. When it is missing, read `t3-pstack-models.md` in the host's config directory (`$CLAUDE_CONFIG_DIR` or `~/.claude` on Claude Code, `$CODEX_HOME` or `~/.codex` on Codex). An entry is `<providerInstanceId>/<modelId>` plus `<optionId>=<value>` pairs, and it maps onto `delegate_task`'s `target`, with the provider instance as `providerInstanceId`, the model as `model`, and the pairs as `options`. It splits at its first `/`, so a model ID with its own `/`, such as OpenCode's `<provider>/<model>`, is written whole after it. Option IDs differ per provider, so take them from `orchestrator_capabilities`. `inherit-parent` or `auto` omits `target`.
+
+- research specialist: `claudeAgent/claude-opus-5-5 effort=high`
+- research reviewers: `claudeAgent/claude-fable-5-2 effort=high`, `claudeAgent/claude-opus-5-5 effort=high`, `antigravity/gemini-4-neon thought_level=xhigh`
